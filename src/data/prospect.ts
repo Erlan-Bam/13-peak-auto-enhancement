@@ -12,6 +12,13 @@ export type Source = {
   supports: string;
 };
 
+export type PublicReview = {
+  reviewerName: string;
+  rating: number;
+  excerpt?: string;
+  relativeDate: string;
+};
+
 export type Prospect = {
   slug: string;
   businessName: string;
@@ -34,10 +41,13 @@ export type Prospect = {
   heroDescription: string;
   primaryCta: string;
   review: {
+    heading: string;
     rating: number;
     count: number;
     status: 'verified-directory' | 'research-snapshot';
     sourceLabel: string;
+    sourceUrl: string;
+    reviews: PublicReview[];
   };
   services: Service[];
   process: Array<{ title: string; description: string }>;
@@ -71,10 +81,32 @@ export const prospect: Prospect = {
   "heroDescription": "A precision-led concept for detailing, paint-correction, and ceramic-coating enquiries—with every high-value service ready for owner confirmation.",
   "primaryCta": "Request a consultation",
   "review": {
+    "heading": "What Amarillo drivers say about Peak.",
     "rating": 4.8,
     "count": 37,
     "status": "verified-directory",
-    "sourceLabel": "Public detailing directory snapshot"
+    "sourceLabel": "Google Maps",
+    "sourceUrl": "https://www.google.com/maps/search/?api=1&query=Peak%20Auto%20Enhancement%20Amarillo%20TX%20806%20676%209215",
+    "reviews": [
+      {
+        "reviewerName": "Christy Cirone",
+        "rating": 5,
+        "excerpt": "it looks awesome!!",
+        "relativeDate": "3 years ago"
+      },
+      {
+        "reviewerName": "Wade",
+        "rating": 5,
+        "excerpt": "They did an outstanding job.",
+        "relativeDate": "2 years ago"
+      },
+      {
+        "reviewerName": "Jihan Badwilan",
+        "rating": 5,
+        "excerpt": "They were on time, friendly, great customer service.",
+        "relativeDate": "2 years ago"
+      }
+    ]
   },
   "services": [
     {
@@ -126,18 +158,16 @@ export const prospect: Prospect = {
   ],
   "faq": [
     {
-      "question": "How is paint correction selected?",
-      "answer": "This concept starts with a consultation because the appropriate process depends on the vehicle’s condition."
+      "question": "Where is Peak located?",
+      "answer": "Peak serves customers at 5208 S Western St #300 in Amarillo."
     },
     {
-      "question": "Which ceramic coating products are used?",
-      "answer": "Product brands, preparation steps, durability, and care instructions need owner approval before publication.",
-      "confirmationRequired": true
+      "question": "What can I request?",
+      "answer": "The public service mix includes detailing, paint correction, and ceramic coating."
     },
     {
-      "question": "Is a deposit required?",
-      "answer": "No deposit or cancellation policy was verified. Connect the approved site to the owner’s actual policy.",
-      "confirmationRequired": true
+      "question": "How do I get a price?",
+      "answer": "Call or send vehicle photos and the finish you want; Peak confirms the scope before scheduling."
     }
   ],
   "websiteSituation": "The official contact page was reachable during the July 17 research pass, despite an earlier broken-site report.",
